@@ -65,3 +65,11 @@ section.in-view h2::after{width:64px}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}body::before{animation:none}
   .reveal{opacity:1;transform:none;transition:none}*{transition-duration:.01ms!important}}
+
+/* Todas las secciones con el mismo ancho y centradas (gana a los #id de styles.css) */
+section:is(#sobre-mi,#estudios,#experiencia,#proyectos,#habilidades,#cv,#contacto){
+  box-sizing:border-box;width:min(1140px,calc(100% - 28px));max-width:none;margin:40px auto}
+@media(max-width:768px){
+  section:is(#sobre-mi,#estudios,#experiencia,#proyectos,#habilidades,#cv,#contacto){margin:20px auto}}
+/* Título de la sección CV centrado: subrayado también centrado */
+#cv h2::after{margin-left:auto;margin-right:auto}
