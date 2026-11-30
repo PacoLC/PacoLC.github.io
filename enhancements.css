@@ -1,0 +1,67 @@
+/* Mejoras visuales: se cargan DESPUÉS de styles.css */
+:root{--accent:#0073e6;--accent-2:#5cb3ff}
+body{font-family:'Inter','Segoe UI',Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:110px}
+:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
+
+/* Fondo con luces suaves en movimiento */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(600px 420px at 12% 18%,rgba(0,115,230,.28),transparent 70%),
+             radial-gradient(520px 420px at 88% 72%,rgba(92,179,255,.16),transparent 70%);
+  animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-3%,4%) scale(1.08)}}
+
+/* Barra de progreso de lectura */
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:1001;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+
+/* Cabecera: cristal + modo compacto al hacer scroll */
+header{background:rgba(20,30,48,.78)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  z-index:1000;border-bottom:1px solid rgba(255,255,255,.08);transition:padding .3s ease,box-shadow .3s ease}
+.foto-header{transition:transform .4s ease;border:2px solid var(--accent-2)}
+.foto-header:hover{transform:rotate(-4deg) scale(1.06)}
+header.compact{padding:6px 20px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+header.compact .header-left,header.compact .header-placeholder{width:44px}
+header.compact .header-center p,header.compact .idiomas{display:none}
+header.compact .header-center{display:flex;align-items:center;justify-content:center;gap:8px 28px;flex-wrap:wrap}
+header.compact h1{font-size:20px}
+header.compact nav ul{margin:0;flex-wrap:wrap}
+nav ul{flex-wrap:wrap;gap:6px 14px}
+nav ul li a{position:relative;padding:4px 2px;color:#dce6f2;transition:color .25s}
+nav ul li a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--accent-2);
+  transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+nav ul li a:hover,nav ul li a.active{color:#fff}
+nav ul li a:hover::after,nav ul li a.active::after{transform:scaleX(1)}
+
+/* Secciones y títulos */
+section{border-radius:16px;box-shadow:0 12px 34px rgba(0,0,0,.28);max-width:1100px;margin-left:auto;margin-right:auto}
+@media(min-width:1180px){section{margin-left:auto;margin-right:auto}}
+section h2{margin-top:0}
+section h2::after{content:"";display:block;height:3px;width:0;margin-top:8px;border-radius:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .9s ease .2s}
+section.in-view h2::after{width:64px}
+
+/* Aparición al hacer scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in-view{opacity:1;transform:none}
+
+/* Tarjetas: foco de luz que sigue al ratón + elevación suave */
+.estudio,#experiencia .experiencia,#proyectos .proyecto{position:relative;border-left:4px solid transparent;
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.estudio:hover,#experiencia .experiencia:hover,#proyectos .proyecto:hover{
+  transform:translateY(-4px);border-left-color:var(--accent);box-shadow:0 14px 30px rgba(0,40,90,.18);
+  background-image:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(0,115,230,.10),transparent 65%)}
+.estudio:hover{padding:5px}
+
+/* Botón volver arriba */
+#back-to-top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border:0;border-radius:50%;cursor:pointer;
+  background:var(--accent);color:#fff;font-size:20px;box-shadow:0 8px 20px rgba(0,0,0,.35);
+  opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,background .3s;z-index:999}
+#back-to-top.show{opacity:1;transform:none;pointer-events:auto}
+#back-to-top:hover{background:var(--accent-2)}
+
+@media(max-width:768px){body{padding-top:190px}section{margin:20px 14px}header.compact{padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}body::before{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}*{transition-duration:.01ms!important}}
