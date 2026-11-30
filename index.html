@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu Nombre · Portafolio</title>
+<meta name="description" content="Portafolio personal de Tu Nombre">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f6f4; --surface:#ffffff; --text:#14231f; --muted:#51635d;
+  --line:#d3ddd8; --accent:#1f5c4d; --accent-text:#ffffff;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1b18;--surface:#16262a;--text:#e8f0ec;--muted:#9bb0a8;--line:#27403a;--accent:#7fd1b9;--accent-text:#0f1b18}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--text);font:400 1.05rem/1.65 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 1.5rem}
+header.top{padding:1.2rem 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{font:700 1.1rem var(--serif);text-decoration:none}
+nav a{margin-left:1.2rem;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--text)}
+.hero{padding:5rem 0 3.5rem}
+.hero h1{font:700 clamp(2.6rem,8vw,4.6rem)/1.05 var(--serif);letter-spacing:-.02em;max-width:14ch}
+.hero p{margin-top:1.4rem;max-width:52ch;color:var(--muted);font-size:1.2rem}
+.btn{display:inline-block;margin-top:2rem;padding:.85rem 1.5rem;background:var(--accent);color:var(--accent-text);
+  border-radius:6px;font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:.6rem}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+h2{font:700 1.8rem var(--serif);margin-bottom:1.5rem}
+.item{display:grid;grid-template-columns:9rem 1fr;gap:.5rem 2rem;margin-bottom:1.8rem}
+.item .when{color:var(--muted);font-size:.95rem}
+.item h3{font:600 1.05rem var(--sans)}
+.item p{color:var(--muted)}
+.skills{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0}
+.skills li{padding:.35rem .9rem;border:1px solid var(--line);background:var(--surface);border-radius:99px;font-size:.95rem}
+.projects{display:grid;gap:1rem}
+.project{padding:1.3rem 1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.project h3{font:600 1.1rem var(--sans)}
+.project p{color:var(--muted);margin:.3rem 0 .6rem}
+.project a{color:var(--accent);font-weight:600}
+.contact a{display:block;width:fit-content;margin-bottom:.4rem}
+footer{padding:2rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (max-width:600px){.item{grid-template-columns:1fr}.btn.ghost{margin-left:0}nav a:first-child{margin-left:0}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Tu Nombre</a>
+    <nav>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Hola, soy Tu Nombre.</h1>
+      <p>Soy [tu profesión] en Madrid. Aquí cuento en una frase qué haces y qué tipo de trabajo buscas.</p>
+      <a class="btn" href="cv.pdf" download>Descargar mi CV</a>
+      <a class="btn ghost" href="#contacto">Contactar</a>
+    </div>
+
+    <section id="sobre-mi">
+      <h2>Sobre mí</h2>
+      <p>Escribe aquí dos o tres frases sobre ti: tu trayectoria, qué te mueve y en qué te gustaría trabajar.</p>
+    </section>
+
+    <section id="experiencia">
+      <h2>Experiencia y estudios</h2>
+      <div class="item">
+        <div class="when">2023 – Actualidad</div>
+        <div><h3>Puesto · Empresa</h3><p>Qué hiciste y qué lograste, en una o dos frases.</p></div>
+      </div>
+      <div class="item">
+        <div class="when">2020 – 2023</div>
+        <div><h3>Puesto · Empresa</h3><p>Qué hiciste y qué lograste, en una o dos frases.</p></div>
+      </div>
+      <div class="item">
+        <div class="when">2016 – 2020</div>
+        <div><h3>Título · Universidad</h3><p>Mención, especialidad o algo destacable.</p></div>
+      </div>
+    </section>
+
+    <section id="habilidades">
+      <h2>Habilidades</h2>
+      <ul class="skills">
+        <li>Habilidad 1</li><li>Habilidad 2</li><li>Habilidad 3</li>
+        <li>Habilidad 4</li><li>Inglés (B2)</li>
+      </ul>
+    </section>
+
+    <section id="proyectos">
+      <h2>Proyectos</h2>
+      <div class="projects">
+        <div class="project">
+          <h3>Nombre del proyecto</h3>
+          <p>Qué es, para quién y qué papel tuviste.</p>
+          <a href="#">Ver proyecto</a>
+        </div>
+        <div class="project">
+          <h3>Otro proyecto</h3>
+          <p>Qué es, para quién y qué papel tuviste.</p>
+          <a href="#">Ver proyecto</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact">
+      <h2>Contacto</h2>
+      <a href="mailto:tu@correo.com">tu@correo.com</a>
+      <a href="https://www.linkedin.com/in/tu-usuario" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/tu-usuario" target="_blank" rel="noopener">GitHub</a>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Tu Nombre</div>
+</footer>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
